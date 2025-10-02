@@ -1,4 +1,5 @@
 package pe.com.lab6.lab6iweb_20202132.Daos;
+
 import pe.com.lab6.lab6iweb_20202132.Beans.Department;
 import pe.com.lab6.lab6iweb_20202132.Beans.Employees;
 import pe.com.lab6.lab6iweb_20202132.Beans.Job;
@@ -6,13 +7,12 @@ import pe.com.lab6.lab6iweb_20202132.Beans.Job;
 import java.sql.*;
 import java.util.ArrayList;
 
-
 public class DaoEmployee {
 
     // Deberá incluir un método que liste a los empleados y los almacene en
-    //una lista.
+    // una lista.
     public ArrayList<Employees> listarempleados() {
-    ArrayList<Employees> lista = new ArrayList<>();
+        ArrayList<Employees> lista = new ArrayList<>();
         try {
             Class.forName("com.mysql.cj.jdbc.Driver");
         } catch (ClassNotFoundException e) {
@@ -25,10 +25,9 @@ public class DaoEmployee {
 
         String sql = "select * from employees";
 
-
         try (Connection conn = DriverManager.getConnection(url, username, password);
-             Statement stmt = conn.createStatement();
-             ResultSet rs = stmt.executeQuery(sql)) {
+                Statement stmt = conn.createStatement();
+                ResultSet rs = stmt.executeQuery(sql)) {
 
             while (rs.next()) {
                 Employees employees = new Employees();
@@ -53,8 +52,6 @@ public class DaoEmployee {
                 department.setDepartment_id(rs.getInt("department_id"));
                 employees.setDepartment_id(department);
 
-
-
                 lista.add(employees);
             }
 
@@ -66,10 +63,9 @@ public class DaoEmployee {
     }
 
     // Deberá incluir un método que devuelva un solo empleado dado su
-    //respectivo ID.
+    // respectivo ID.
 
     public Employees getEmployeeById(Integer employee_id) {
-        Employees employees = new Employees();
         try {
             Class.forName("com.mysql.cj.jdbc.Driver");
         } catch (ClassNotFoundException e) {
@@ -81,7 +77,7 @@ public class DaoEmployee {
         String sql = "select * from employees where employee_id = ?";
         Employees employees1 = null;
         try (Connection conn = DriverManager.getConnection(url, username, password);
-             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+                PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setInt(1, employee_id);
 
             try (ResultSet rs = pstmt.executeQuery()) {
@@ -120,9 +116,9 @@ public class DaoEmployee {
     }
 
     // Deberá incluir un método que dado un ID, permita editar a este
-    //empleado. Cree los beans necesarios para este punto. Solo es necesario
-    //poder registrar a un empleado con sus atributos obligatorios, según base
-    //de datos.
+    // empleado. Cree los beans necesarios para este punto. Solo es necesario
+    // poder registrar a un empleado con sus atributos obligatorios, según base
+    // de datos.
 
     public void actualizar(Employees employees) {
 
@@ -138,13 +134,13 @@ public class DaoEmployee {
 
         String sql = "update employees set last_name = ?, email = ?, hire_date = ?, job_id=? where employee_id = ?";
 
-        try(Connection connection = DriverManager.getConnection(url,username,password);
-            PreparedStatement pstmt = connection.prepareStatement(sql)){
+        try (Connection connection = DriverManager.getConnection(url, username, password);
+                PreparedStatement pstmt = connection.prepareStatement(sql)) {
 
-            pstmt.setString(1,employees.getLast_name());
-            pstmt.setString(2,employees.getEmail());
-            pstmt.setDate(3,employees.getHire_date());
-            pstmt.setString(4,employees.getJob_id().getJob_id());
+            pstmt.setString(1, employees.getLast_name());
+            pstmt.setString(2, employees.getEmail());
+            pstmt.setDate(3, employees.getHire_date());
+            pstmt.setString(4, employees.getJob_id().getJob_id());
 
             pstmt.executeUpdate();
 
@@ -154,7 +150,7 @@ public class DaoEmployee {
     }
 
     // Deberá incluir un método que dado un ID, permita borrar a este
-    //empleado.
+    // empleado.
 
     public void borrar(String employee_id) throws SQLException {
 
@@ -170,14 +166,13 @@ public class DaoEmployee {
 
         String sql = "delete from employees where employee_id = ?";
 
-        try(Connection connection = DriverManager.getConnection(url,username,password);
-            PreparedStatement pstmt = connection.prepareStatement(sql)){
+        try (Connection connection = DriverManager.getConnection(url, username, password);
+                PreparedStatement pstmt = connection.prepareStatement(sql)) {
 
-            pstmt.setString(1,employee_id);
+            pstmt.setString(1, employee_id);
             pstmt.executeUpdate();
 
         }
     }
 
-    }
-
+}
