@@ -1,12 +1,12 @@
-package pe.com.lab6.lab6iweb_20202132.Daos;
+package pe.com.example.HRManager.Daos;
 
-import pe.com.lab6.lab6iweb_20202132.Beans.Job;
+import pe.com.example.HRManager.Beans.Job;
 
 import java.sql.*;
 import java.util.ArrayList;
 
 public class DaoJobs {
-    public ArrayList<Job> listar(){
+    public ArrayList<Job> listar() {
 
         ArrayList<Job> lista = new ArrayList<>();
 
@@ -22,10 +22,9 @@ public class DaoJobs {
 
         String sql = "select * from jobs";
 
-
         try (Connection conn = DriverManager.getConnection(url, username, password);
-             Statement stmt = conn.createStatement();
-             ResultSet rs = stmt.executeQuery(sql)) {
+                Statement stmt = conn.createStatement();
+                ResultSet rs = stmt.executeQuery(sql)) {
 
             while (rs.next()) {
                 Job job = new Job();
@@ -44,7 +43,7 @@ public class DaoJobs {
         return lista;
     }
 
-    public void crear(String jobId, String jobTitle, int minSalary, int maxSalary){
+    public void crear(String jobId, String jobTitle, int minSalary, int maxSalary) {
 
         try {
             Class.forName("com.mysql.cj.jdbc.Driver");
@@ -58,13 +57,13 @@ public class DaoJobs {
 
         String sql = "insert into jobs (job_id, job_title, min_salary,max_salary) values (?,?,?,?)";
 
-        try(Connection connection = DriverManager.getConnection(url,username,password);
-            PreparedStatement pstmt = connection.prepareStatement(sql)){
+        try (Connection connection = DriverManager.getConnection(url, username, password);
+                PreparedStatement pstmt = connection.prepareStatement(sql)) {
 
-            pstmt.setString(1,jobId);
-            pstmt.setString(2,jobTitle);
-            pstmt.setInt(3,minSalary);
-            pstmt.setInt(4,maxSalary);
+            pstmt.setString(1, jobId);
+            pstmt.setString(2, jobTitle);
+            pstmt.setInt(3, minSalary);
+            pstmt.setInt(4, maxSalary);
 
             pstmt.executeUpdate();
 
@@ -72,7 +71,8 @@ public class DaoJobs {
             throw new RuntimeException(e);
         }
     }
-    public Job buscarPorId(String id){
+
+    public Job buscarPorId(String id) {
 
         Job job = null;
 
@@ -88,13 +88,12 @@ public class DaoJobs {
 
         String sql = "select * from jobs where job_id = ?";
 
-
         try (Connection conn = DriverManager.getConnection(url, username, password);
-             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+                PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
-            pstmt.setString(1,id);
+            pstmt.setString(1, id);
 
-            try(ResultSet rs = pstmt.executeQuery()){
+            try (ResultSet rs = pstmt.executeQuery()) {
                 while (rs.next()) {
                     job = new Job();
                     job.setJob_id(rs.getString(1));

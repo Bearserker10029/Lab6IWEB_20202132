@@ -4,10 +4,10 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>pe.com.Lab6</groupId>
-    <artifactId>Lab6IWEB_20202132</artifactId>
+    <groupId>pe.com.example</groupId>
+    <artifactId>HR-Manager</artifactId>
     <version>1.0-SNAPSHOT</version>
-    <name>Lab6IWEB_20202132</name>
+    <name>HR-Manager</name>
     <packaging>war</packaging>
 
     <properties>

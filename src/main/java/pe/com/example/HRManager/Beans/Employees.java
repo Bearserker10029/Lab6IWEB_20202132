@@ -1,4 +1,4 @@
-package pe.com.lab6.lab6iweb_20202132.Beans;
+package pe.com.example.HRManager.Beans;
 
 import java.math.BigDecimal;
 import java.sql.*;

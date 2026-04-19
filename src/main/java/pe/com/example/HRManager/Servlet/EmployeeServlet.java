@@ -1,4 +1,4 @@
-package pe.com.lab6.lab6iweb_20202132.Servlet;
+package pe.com.example.HRManager.Servlet;
 
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
@@ -6,11 +6,11 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import pe.com.lab6.lab6iweb_20202132.Beans.Department;
-import pe.com.lab6.lab6iweb_20202132.Beans.Employees;
-import pe.com.lab6.lab6iweb_20202132.Beans.Job;
-import pe.com.lab6.lab6iweb_20202132.Daos.DaoEmployee;
-import pe.com.lab6.lab6iweb_20202132.Daos.DaoJobs;
+import pe.com.example.HRManager.Beans.Department;
+import pe.com.example.HRManager.Beans.Employees;
+import pe.com.example.HRManager.Beans.Job;
+import pe.com.example.HRManager.Daos.DaoEmployee;
+import pe.com.example.HRManager.Daos.DaoJobs;
 
 import java.io.IOException;
 import java.math.BigDecimal;

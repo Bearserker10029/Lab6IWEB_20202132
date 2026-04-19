@@ -1,8 +1,8 @@
-package pe.com.lab6.lab6iweb_20202132.Daos;
+package pe.com.example.HRManager.Daos;
 
-import pe.com.lab6.lab6iweb_20202132.Beans.Department;
-import pe.com.lab6.lab6iweb_20202132.Beans.Employees;
-import pe.com.lab6.lab6iweb_20202132.Beans.Job;
+import pe.com.example.HRManager.Beans.Department;
+import pe.com.example.HRManager.Beans.Employees;
+import pe.com.example.HRManager.Beans.Job;
 
 import java.sql.*;
 import java.util.ArrayList;

@@ -1,5 +1,5 @@
-<%@ page import="pe.com.lab6.lab6iweb_20202132.Beans.Employees" %>
-    <%@ page import="pe.com.lab6.lab6iweb_20202132.Beans.Job" %>
+<%@ page import="pe.com.example.HRManager.Beans.Employees" %>
+    <%@ page import="pe.com.example.HRManager.Beans.Job" %>
         <%@ page import="java.util.ArrayList" %>
             <%@ page contentType="text/html;charset=UTF-8" language="java" %>
                 <% Employees employee=(Employees) request.getAttribute("employee"); ArrayList<Job> listaJobs =

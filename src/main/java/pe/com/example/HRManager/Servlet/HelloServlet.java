@@ -1,4 +1,4 @@
-package pe.com.lab6.lab6iweb_20202132.Servlet;
+package pe.com.example.HRManager.Servlet;
 
 import java.io.*;
 

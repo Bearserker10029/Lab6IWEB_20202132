@@ -1,4 +1,4 @@
-<%@ page import="pe.com.lab6.lab6iweb_20202132.Beans.Employees" %>
+<%@ page import="pe.com.example.HRManager.Beans.Employees" %>
     <%@ page import="java.util.ArrayList" %>
         <%@ page contentType="text/html;charset=UTF-8" language="java" %>
             <% ArrayList<Employees> listaEmpleados = (ArrayList<Employees>) request.getAttribute("listaEmpleados");
